@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FMUMS Universal Software System</title>
+<title>TALHA MANSOOR v4.0 - Complete POS</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
@@ -170,7 +170,7 @@ tr:hover{background:#f7fdfa}
 <!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
-    <h1>MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT </h1>
+    <h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT STORE</h1>
     <p>v4.0 Complete POS System</p>
     <input id="loginUser" placeholder="Username" autocomplete="username">
     <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
@@ -181,7 +181,7 @@ tr:hover{background:#f7fdfa}
 
 <!-- SIDEBAR -->
 <aside class="sidebar" style="display:none" id="sidebar">
-  <div class="brand"><h1>MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT</h1></div>
+  <div class="brand"><h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT</h1></div>
   <div class="user-info"><span id="currentUserLabel">👤 User</span><button onclick="doLogout()">Logout</button></div>
   <nav id="navMenu">
     <button class="active" data-page="dashboard"><span class="ico">📊</span> Dashboard</button>
@@ -357,7 +357,7 @@ tr:hover{background:#f7fdfa}
     <div class="card">
       <h3>↩️ Process Return</h3>
       <div class="row">
-        <div class="field"><label>Receipt #</label><input id="ret_receipt" placeholder="MANSOOR J-1001" onchange="loadSaleForReturn()"></div>
+        <div class="field"><label>Receipt #</label><input id="ret_receipt" placeholder="XYZ-1001" onchange="loadSaleForReturn()"></div>
         <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn alt" onclick="loadSaleForReturn()">🔍 Load</button></div>
       </div>
       <div id="returnSaleInfo" style="margin-top:6px;font-size:11px;font-weight:700;color:#456"></div>
@@ -515,13 +515,13 @@ tr:hover{background:#f7fdfa}
 
 <script>
 /* ============================================================
-   MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT v4.0 - COMPLETE POS
+   TALHA MONSOOR v4.0 - COMPLETE POS
    ============================================================ */
 
-const DB_KEY = 'MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_v4_db';
-const SET_KEY = 'MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_v4_settings';
-const USERS_KEY = 'MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_v4_users';
-const SESSION_KEY = 'MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_v4_session';
+const DB_KEY = 'xyz_v4_db';
+const SET_KEY = 'xyz_v4_settings';
+const USERS_KEY = 'xyz_v4_users';
+const SESSION_KEY = 'xyz_v4_session';
 
 const DEFAULT_AI = {
   "Pain Killer":["panadol","brufen","disprin","paracetamol","aspirin","diclofenac","ponstan","voltral","tramadol","ibuprofen"],
@@ -539,7 +539,7 @@ const DEFAULT_AI = {
 let DB = {
   products:[], sales:[], customers:[], groups:[], suppliers:[], purchases:[],
   returns:[], arrears_payments:[], closings:[], holds:[],
-  aiRules:{...DEFAULT_AI}, settings:{storeName:"MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT MEDICAL STORE",address:"Main Road, Your City",phone:"0300-0000000",lastReceiptNo:1000,receiptSize:"80",logo:""}
+  aiRules:{...DEFAULT_AI}, settings:{storeName:"TALHA MONSOOR CONFECTIONARY WHOLESALE POINT",address:"Main Road, Your City",phone:"0300-0000000",lastReceiptNo:1000,receiptSize:"80",logo:""}
 };
 let SETTINGS = {googleApiKey:"",googleCx:""};
 let USERS = [{username:"admin",password:"admin123",role:"owner"}];
@@ -558,7 +558,7 @@ function loadAll(){
   if(!DB.products)DB.products=[]; if(!DB.sales)DB.sales=[]; if(!DB.customers)DB.customers=[];
   if(!DB.groups)DB.groups=[]; if(!DB.suppliers)DB.suppliers=[]; if(!DB.purchases)DB.purchases=[];
   if(!DB.returns)DB.returns=[]; if(!DB.arrears_payments)DB.arrears_payments=[]; if(!DB.closings)DB.closings=[];
-  if(!DB.holds)DB.holds=[]; if(!DB.settings)DB.settings={storeName:"MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT MEDICAL STORE",address:"",phone:"",lastReceiptNo:1000,receiptSize:"80",logo:""};
+  if(!DB.holds)DB.holds=[]; if(!DB.settings)DB.settings={storeName:"TALHA MONSOOR CONFECTIONARY WHOLESALE POINT",address:"",phone:"",lastReceiptNo:1000,receiptSize:"80",logo:""};
 }
 function saveAll(){
   localStorage.setItem(DB_KEY, JSON.stringify(DB));
@@ -812,7 +812,7 @@ function renderProductTiles(){
   if(!list.length){grid.innerHTML='<div style="padding:14px;text-align:center;color:#999;font-weight:700">No products</div>';return;}
   grid.innerHTML=list.map(p=>{
     const out=(p.qty||0)<=0;
-    const img=p.image?`<img src="${p.image}" class="p-img">`:`<div class="p-img-ph">💊</div>`;
+    const img=p.image?`<img src="${p.image}" class="p-img">`:`<div class="p-img-ph"></div>`;
     const batchLabel = p.batch?`<div class="p-batch">${esc(p.batch.slice(0,6))}</div>`:'';
     return `<div class="prod-tile ${out?'out':''}" onclick="tapAdd('${p.id}')">${img}${batchLabel}<div class="p-name">${esc(p.name)}</div><div class="p-price">${fmt(p.price)}</div><div class="p-meta">Stock: ${p.qty||0}${out?' ❌':''}</div></div>`;
   }).join('');
@@ -929,7 +929,7 @@ function finalizeSale(){
   const change=Math.max(0,received-grand);
 
   DB.settings.lastReceiptNo++;
-  const receiptNo='MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT-'+DB.settings.lastReceiptNo;
+  const receiptNo='XYZ-'+DB.settings.lastReceiptNo;
   const sale={id:uid(),receiptNo,date:new Date().toISOString(),customer,phone,doctor,items:JSON.parse(JSON.stringify(currentCart)),extraCharges:JSON.parse(JSON.stringify(extraCharges)),subtotal:sub,extraTotal,discount:discAmount,discountPct:discPct,taxPct,taxAmount,total:grand,received,balance,change,status:balance>0?'credit':'paid'};
   sale.items.forEach(it=>{const p=DB.products.find(x=>x.id===it.productId);if(p)p.qty=Math.max(0,(p.qty||0)-it.qty);});
   DB.sales.push(sale);
@@ -957,7 +957,7 @@ function showReceipt(sale){
   let width = size==='58'?'240px':size==='A4'?'600px':'280px';
   const itemsRows=sale.items.map(it=>`<tr><td style="width:60%">${esc(it.name)}</td><td style="text-align:center">${it.qty}</td><td style="text-align:right">${fmt(it.price*it.qty)}</td></tr>`).join('');
   const extraRows=(sale.extraCharges||[]).map(e=>`<div><span>${esc(e.label)}</span><span>+${fmt(e.amount)}</span></div>`).join('');
-  const qrData=`MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT|${sale.receiptNo}|${sale.total.toFixed(2)}`;
+  const qrData=`XYZ|${sale.receiptNo}|${sale.total.toFixed(2)}`;
   const logoHtml = DB.settings.logo?`<img src="${DB.settings.logo}" class="logo">`:'';
 
   document.getElementById('modalTitle').textContent='🧾 Receipt';
@@ -1349,7 +1349,7 @@ function renderUsers(){
   document.querySelector('#usersTable tbody').innerHTML=USERS.map(u=>`<tr><td>${esc(u.username)}</td><td><span class="badge bg-info">${u.role}</span></td><td><button class="btn small warn" onclick="deleteUser('${esc(u.username)}')">🗑️</button></td></tr>`).join('');
 }
 
-/* ---------- Settings ---------- */
+/* ---------- Settings ---------- 
 function loadSettingsUI(){
   document.getElementById('set_storeName').value=DB.settings.storeName||'';
   document.getElementById('set_address').value=DB.settings.address||'';
@@ -1358,12 +1358,12 @@ function loadSettingsUI(){
   document.getElementById('set_apiKey').value=SETTINGS.googleApiKey||'';
   document.getElementById('set_cx').value=SETTINGS.googleCx||'';
 }
-/* function saveStoreSettings(){
-  DB.settings.storeName=document.getElementById('set_storeName').value.trim()||'MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT MEDICAL STORE';
+function saveStoreSettings(){
+  DB.settings.storeName=document.getElementById('set_storeName').value.trim()||'TALHA MONSOOR CONFECTIONARY WHOLESALE POINT';
   DB.settings.address=document.getElementById('set_address').value.trim();
   DB.settings.phone=document.getElementById('set_phone').value.trim();
   DB.settings.receiptSize=document.getElementById('set_receiptSize').value;
-  const logoFile=document.getElementById('set_logo').files[0];*/
+  const logoFile=document.getElementById('set_logo').files[0];
   if(logoFile){ const r=new FileReader(); r.onload=e=>{DB.settings.logo=e.target.result;saveAll();toast('Saved');}; r.readAsDataURL(logoFile); }
   else { saveAll(); toast('Saved'); }
 }
@@ -1374,7 +1374,7 @@ function downloadXLSX(rows,fn){
   if(!rows?.length){toast('No data','err');return;}
   const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'Data');
-  XLSX.writeFile(wb,`MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_${fn}_${today()}.xlsx`);
+  XLSX.writeFile(wb,`XYZ_${fn}_${today()}.xlsx`);
   toast('Downloaded');
 }
 function downloadBackupExcel(){
@@ -1384,7 +1384,7 @@ function downloadBackupExcel(){
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.purchases.map(p=>({Date:p.date,Supplier:p.supplierName,Invoice:p.invoice,Total:p.total,Paid:p.paid,Balance:p.balance}))),'Purchases');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.returns.map(r=>({Date:r.date,Receipt:r.receiptNo,Customer:r.customer,Refund:r.refund}))),'Returns');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.arrears_payments.map(a=>({Date:a.date,Customer:a.customer,Amount:a.amount,Note:a.note}))),'ArrearsPayments');
-  XLSX.writeFile(wb,`MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_Full_Backup_${today()}.xlsx`);
+  XLSX.writeFile(wb,`XYZ_Full_Backup_${today()}.xlsx`);
   toast('Full backup downloaded');
 }
 function downloadProductsExcel(){ exportProductsExcel(); }
@@ -1451,7 +1451,7 @@ function boot(){
     document.getElementById('mainApp').style.display='none';
   }
   // Seed demo
-  if(!DB.products.length && !localStorage.getItem('MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_seeded_v4')){
+  if(!DB.products.length && !localStorage.getItem('xyz_seeded_v4')){
     const samples=[
       {name:'Panadol 500mg',price:25,cost:18,qty:100,expiry:nextDate(400),group:'Pain Killer',barcode:'8901234567890',batch:'B001'},
       {name:'Brufen 400mg',price:45,cost:35,qty:60,expiry:nextDate(200),group:'Pain Killer',barcode:'8901234567891',batch:'B002'},
@@ -1465,7 +1465,7 @@ function boot(){
     samples.forEach(s=>DB.products.push({id:uid(),...s,image:null,groupManual:false,createdAt:new Date().toISOString()}));
     DB.groups=[...new Set(samples.map(s=>s.group))];
     DB.suppliers=[{id:uid(),name:'ABC Pharma Distributors',phone:'0300-1111111',address:'Lahore'}];
-    localStorage.setItem('MANSOOR JAVAID CONFECTIONARY WHOLESALE POINT_seeded_v4','1');
+    localStorage.setItem('xyz_seeded_v4','1');
     saveAll();
   }
 }
