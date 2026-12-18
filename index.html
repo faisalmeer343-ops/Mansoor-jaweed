@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TALHA MANSOOR v4.0 - Complete POS</title>
+<title>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT v4.0 - Complete POS</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
@@ -163,14 +163,14 @@ tr:hover{background:#f7fdfa}
   .sidebar nav button .ico{font-size:16px;width:auto}.sidebar .footer{display:none}
   .pos-layout{flex-direction:column;height:auto}.pos-right{width:100%;max-height:350px}
 }
-</style>
+.store-logo{display:block;max-width:76px;max-height:76px;object-fit:contain;margin:0 auto 10px;border-radius:8px;background:white}.store-logo[hidden]{display:none}.welcome-card{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px}.welcome-card h3{font-size:17px;border:0;margin:0}.welcome-card p{font-size:12px;color:#526579}.card{border-radius:12px}.sidebar .brand{padding:22px 12px}.sidebar nav button{padding-top:10px;padding-bottom:10px}.topbar{padding:14px 18px}.stat-box{padding:16px}.prod-tile .p-img-ph:empty:after{content:'📦'}.login-box{max-width:440px}.login-box h1{line-height:1.3}.page-wrap{padding:16px}</style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <div id="loginScreen">
-  <div class="login-box">
-    <h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT STORE</h1>
+  <div class="login-box"><img id="loginLogo" class="store-logo" hidden>
+    <h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT</h1>
     <p>v4.0 Complete POS System</p>
     <input id="loginUser" placeholder="Username" autocomplete="username">
     <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
@@ -181,7 +181,7 @@ tr:hover{background:#f7fdfa}
 
 <!-- SIDEBAR -->
 <aside class="sidebar" style="display:none" id="sidebar">
-  <div class="brand"><h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT</h1></div>
+  <div class="brand"><img id="sidebarLogo" class="store-logo" hidden><h1>TALHA MANSOOR CONFECTIONARY WHOLESALE POINT</h1></div>
   <div class="user-info"><span id="currentUserLabel">👤 User</span><button onclick="doLogout()">Logout</button></div>
   <nav id="navMenu">
     <button class="active" data-page="dashboard"><span class="ico">📊</span> Dashboard</button>
@@ -200,7 +200,6 @@ tr:hover{background:#f7fdfa}
     <button data-page="groups"><span class="ico">🏷️</span> Groups</button>
     <button data-page="users"><span class="ico">🔐</span> Users</button>
     <button data-page="backup"><span class="ico">💾</span> Backup</button>
-    <button data-page="settings"><span class="ico">⚙️</span> Settings</button>
   </nav>
   <div class="footer">v4.0</div>
 </aside>
@@ -215,7 +214,7 @@ tr:hover{background:#f7fdfa}
 
   <!-- DASHBOARD -->
   <div id="dashboard" class="page active">
-    <div class="stats-grid" id="dashStats"></div>
+    <div class="card welcome-card"><div><h3>Wholesale business dashboard</h3><p>Manage stock, sales and customer accounts in one place.</p></div><div id="brandTools"><button class="btn alt" onclick="document.getElementById('logoFile').click()">Upload logo</button> <button class="btn small" onclick="removeLogo()">Remove logo</button><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="uploadLogo(event)"></div></div><div class="stats-grid" id="dashStats"></div>
     <div class="card" style="margin-top:10px"><h3>⏰ Expiring Soon</h3><div id="dashExpiry"></div></div>
   </div>
 
@@ -246,7 +245,7 @@ tr:hover{background:#f7fdfa}
             <input id="b_phone" placeholder="Phone" style="flex:1;padding:4px;border:1px solid #bcd;border-radius:4px;font-size:10px;font-weight:700;font-family:inherit">
           </div>
           <div style="display:flex;gap:3px;margin-bottom:3px">
-            <input id="b_doctor" placeholder="Doctor (optional)" style="flex:1;padding:4px;border:1px solid #bcd;border-radius:4px;font-size:10px;font-weight:700;font-family:inherit">
+            <input id="b_doctor" placeholder="Order reference (optional)" style="flex:1;padding:4px;border:1px solid #bcd;border-radius:4px;font-size:10px;font-weight:700;font-family:inherit">
             <button class="btn small alt" onclick="holdBill()" title="Hold">⏸️ Hold</button>
             <button class="btn small alt" onclick="resumeBill()" title="Resume">▶️</button>
           </div>
@@ -262,7 +261,7 @@ tr:hover{background:#f7fdfa}
       <h3>➕ Add / Edit Product</h3>
       <input type="hidden" id="p_editId">
       <div class="row">
-        <div class="field" style="flex:2"><label>Name *</label><input id="p_name" placeholder="Panadol 500mg"></div>
+        <div class="field" style="flex:2"><label>Name *</label><input id="p_name" placeholder="Chocolate / Biscuits"></div>
         <div class="field"><label>Barcode</label><input id="p_barcode" placeholder="scan or type"></div>
         <div class="field"><label>Price *</label><input id="p_price" type="number" step="0.01"></div>
         <div class="field"><label>Cost</label><input id="p_cost" type="number" step="0.01"></div>
@@ -270,10 +269,9 @@ tr:hover{background:#f7fdfa}
         <div class="field"><label>Expiry</label><input id="p_expiry" type="date"></div>
       </div>
       <div class="row" style="margin-top:5px">
-        <div class="field"><label>Group</label><input id="p_group" list="groupList" placeholder="Pain Killer"><datalist id="groupList"></datalist></div>
+        <div class="field"><label>Group</label><input id="p_group" list="groupList" placeholder="Confectionary"><datalist id="groupList"></datalist></div>
         <div class="field"><label>Batch No</label><input id="p_batch" placeholder="B-001"></div>
         <div class="field"><label>Image</label><input type="file" id="p_imgfile" accept="image/*"></div>
-        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn alt" onclick="autoFetchImage()">🖼️ Auto</button></div>
         <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><img id="p_imgpreview" class="img-thumb" style="width:40px;height:40px;display:none"></div>
         <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn" onclick="saveProduct()">💾 Save</button></div>
         <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn warn" onclick="resetProductForm()">✖</button></div>
@@ -283,11 +281,11 @@ tr:hover{background:#f7fdfa}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
         <h3 style="margin:0;border:none;padding:0">📦 Products <span id="prodCount" style="font-size:11px;color:#666"></span></h3>
         <div style="display:flex;gap:4px">
-          <button class="btn small alt" onclick="importProductsExcel()">📥 Import Excel</button>
+          <button class="btn small" onclick="downloadTemplate(false)">Blank Excel Template</button><button class="btn small" onclick="downloadTemplate(true)">Sample Excel</button><button class="btn small alt" onclick="importProductsExcel()">📥 Import Excel</button>
           <button class="btn small alt" onclick="exportProductsExcel()">📤 Export</button>
         </div>
       </div>
-      <input type="file" id="importFile" accept=".xlsx,.xls" style="display:none" onchange="handleImportFile(event)">
+      <p style="font-size:11px;color:#456;margin:8px 0">Download template, enter actual prices and stock, then import. Existing products match by barcode or name + batch; stock is replaced, not added. Sample products start with zero stock.</p><input type="file" id="importFile" accept=".xlsx,.xls" style="display:none" onchange="handleImportFile(event)">
       <div class="row" style="margin-bottom:5px"><div class="field"><input id="prodSearch" placeholder="🔍 Search name/barcode..." oninput="renderProducts()"></div></div>
       <div style="overflow:auto;max-height:calc(100vh - 400px)"><table id="prodTable"><thead><tr><th>Img</th><th>Name</th><th>Barcode</th><th>Group</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Batch</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     </div>
@@ -357,7 +355,7 @@ tr:hover{background:#f7fdfa}
     <div class="card">
       <h3>↩️ Process Return</h3>
       <div class="row">
-        <div class="field"><label>Receipt #</label><input id="ret_receipt" placeholder="XYZ-1001" onchange="loadSaleForReturn()"></div>
+        <div class="field"><label>Receipt #</label><input id="ret_receipt" placeholder="TM-1001" onchange="loadSaleForReturn()"></div>
         <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button class="btn alt" onclick="loadSaleForReturn()">🔍 Load</button></div>
       </div>
       <div id="returnSaleInfo" style="margin-top:6px;font-size:11px;font-weight:700;color:#456"></div>
@@ -467,30 +465,6 @@ tr:hover{background:#f7fdfa}
     </div>
   </div>
 
-  <!-- SETTINGS -->
-  <div id="settings" class="page">
-    <div class="card">
-      <h3>🏪 Store Settings</h3>
-      <div class="row">
-        <div class="field"><label>Store Name</label><input id="set_storeName"></div>
-        <div class="field"><label>Address</label><input id="set_address"></div>
-        <div class="field"><label>Phone</label><input id="set_phone"></div>
-      </div>
-      <div class="row" style="margin-top:5px">
-        <div class="field"><label>Receipt Size</label><select id="set_receiptSize"><option value="58">58mm Thermal</option><option value="80" selected>80mm Thermal</option><option value="A4">A4 (Invoice)</option></select></div>
-        <div class="field"><label>Logo</label><input type="file" id="set_logo" accept="image/*"></div>
-      </div>
-      <button class="btn" onclick="saveStoreSettings()" style="margin-top:6px">💾 Save</button>
-    </div>
-    <div class="card">
-      <h3>🖼️ Google Image API (Optional)</h3>
-      <div class="row">
-        <div class="field"><label>API Key</label><input id="set_apiKey" placeholder="AIza..."></div>
-        <div class="field"><label>CX ID</label><input id="set_cx" placeholder="xxxxx"></div>
-      </div>
-      <button class="btn" onclick="saveSettings()" style="margin-top:6px">💾 Save API</button>
-    </div>
-  </div>
 
   </div>
 </main>
@@ -515,33 +489,21 @@ tr:hover{background:#f7fdfa}
 
 <script>
 /* ============================================================
-   TALHA MONSOOR v4.0 - COMPLETE POS
+   TALHA MANSOOR CONFECTIONARY WHOLESALE POINT v4.0 - COMPLETE POS
    ============================================================ */
 
-const DB_KEY = 'xyz_v4_db';
-const SET_KEY = 'xyz_v4_settings';
-const USERS_KEY = 'xyz_v4_users';
-const SESSION_KEY = 'xyz_v4_session';
+const DB_KEY = 'tm_confectionary_v4_db';
+const USERS_KEY = 'tm_confectionary_v4_users';
+const SESSION_KEY = 'tm_confectionary_v4_session';
 
-const DEFAULT_AI = {
-  "Pain Killer":["panadol","brufen","disprin","paracetamol","aspirin","diclofenac","ponstan","voltral","tramadol","ibuprofen"],
-  "Antibiotic":["amoxil","augmentin","azomax","cipro","flagyl","azithromycin","cefixime","levofloxacin"],
-  "Cough & Cold":["cough","flu","cold","sudafed","benylin"],
-  "Gastric":["omeprazole","nexium","risek","gaviscon","antacid"],
-  "Diabetes":["glucophage","metformin","insulin","januvia"],
-  "Heart / BP":["concor","tenormin","amlodipine","losartan","ramipril","lipitor"],
-  "Vitamins":["vitamin","calcium","iron","zinc","centrum","surbex"],
-  "Dermatology":["cream","ointment","lotion","betnovate","fucidin","candid"],
-  "Baby":["baby","pediatric","infant","cerelac","nan","diaper"],
-  "First Aid":["bandage","cotton","dettol","savlon","gauze","plaster"]
-};
+const SAMPLE_ROWS = [{"Name": "Chocolate Biscuits", "Barcode": "", "Group": "Biscuits", "Price": 120, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Cream Biscuits", "Barcode": "", "Group": "Biscuits", "Price": 100, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Butter Cookies", "Barcode": "", "Group": "Biscuits", "Price": 150, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Chocolate Wafer", "Barcode": "", "Group": "Chocolates", "Price": 80, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Milk Chocolate", "Barcode": "", "Group": "Chocolates", "Price": 150, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Fruit Candy Pack", "Barcode": "", "Group": "Candy & Toffee", "Price": 100, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Milk Toffee Pack", "Barcode": "", "Group": "Candy & Toffee", "Price": 120, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Lollipop Pack", "Barcode": "", "Group": "Candy & Toffee", "Price": 150, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Potato Chips", "Barcode": "", "Group": "Snacks", "Price": 60, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Nimco Pack", "Barcode": "", "Group": "Snacks", "Price": 100, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Mango Juice", "Barcode": "", "Group": "Beverages", "Price": 80, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Orange Juice", "Barcode": "", "Group": "Beverages", "Price": 80, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Cup Cake", "Barcode": "", "Group": "Cakes & Bakery", "Price": 50, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}, {"Name": "Chewing Gum Pack", "Barcode": "", "Group": "Chewing Gum", "Price": 100, "Cost": 0, "Stock": 0, "Expiry": "", "Batch": ""}];
+const DEFAULT_AI = {"Biscuits":["biscuit","cookie","wafer"],"Chocolates":["chocolate","cocoa"],"Candy & Toffee":["candy","toffee","lollipop"],"Snacks":["chips","nimco","popcorn"],"Beverages":["juice","drink","water"],"Cakes & Bakery":["cake","rusk","bread"],"Chewing Gum":["gum"]};
 
 let DB = {
   products:[], sales:[], customers:[], groups:[], suppliers:[], purchases:[],
   returns:[], arrears_payments:[], closings:[], holds:[],
-  aiRules:{...DEFAULT_AI}, settings:{storeName:"TALHA MONSOOR CONFECTIONARY WHOLESALE POINT",address:"Main Road, Your City",phone:"0300-0000000",lastReceiptNo:1000,receiptSize:"80",logo:""}
+  aiRules:{...DEFAULT_AI}, settings:{storeName:"TALHA MANSOOR CONFECTIONARY WHOLESALE POINT",address:"",phone:"",lastReceiptNo:1000,receiptSize:"80",logo:""}
 };
-let SETTINGS = {googleApiKey:"",googleCx:""};
 let USERS = [{username:"admin",password:"admin123",role:"owner"}];
 let SESSION = null;
 let currentCart = [], extraCharges = [], purchaseItems = [], returnItems = [];
@@ -551,18 +513,18 @@ let currentHoldId = null, currentReportType = 'sales', lastReportData = [];
 function loadAll(){
   try{
     const d = localStorage.getItem(DB_KEY); if(d) DB = {...DB, ...JSON.parse(d)};
-    const s = localStorage.getItem(SET_KEY); if(s) SETTINGS = {...SETTINGS, ...JSON.parse(s)};
     const u = localStorage.getItem(USERS_KEY); if(u) USERS = JSON.parse(u);
     const se = localStorage.getItem(SESSION_KEY); if(se) SESSION = JSON.parse(se);
   }catch(e){console.warn(e);}
   if(!DB.products)DB.products=[]; if(!DB.sales)DB.sales=[]; if(!DB.customers)DB.customers=[];
   if(!DB.groups)DB.groups=[]; if(!DB.suppliers)DB.suppliers=[]; if(!DB.purchases)DB.purchases=[];
   if(!DB.returns)DB.returns=[]; if(!DB.arrears_payments)DB.arrears_payments=[]; if(!DB.closings)DB.closings=[];
-  if(!DB.holds)DB.holds=[]; if(!DB.settings)DB.settings={storeName:"TALHA MONSOOR CONFECTIONARY WHOLESALE POINT",address:"",phone:"",lastReceiptNo:1000,receiptSize:"80",logo:""};
+  if(!DB.holds)DB.holds=[]; if(!DB.settings)DB.settings={storeName:"TALHA MANSOOR CONFECTIONARY WHOLESALE POINT",address:"",phone:"",lastReceiptNo:1000,receiptSize:"80",logo:""};
 }
+function lockBrand(){ DB.settings={storeName:'TALHA MANSOOR CONFECTIONARY WHOLESALE POINT',address:"",phone:"",receiptSize:"80",logo:validLogo(DB.settings?.logo),lastReceiptNo:Math.max(1000,Number(DB.settings?.lastReceiptNo)||0,...DB.sales.map(s=>Number(String(s.receiptNo).split("-").pop())||0))}; }
 function saveAll(){
+  lockBrand();
   localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS));
   localStorage.setItem(USERS_KEY, JSON.stringify(USERS));
 }
 function toast(msg,type='ok'){
@@ -638,7 +600,6 @@ document.querySelectorAll('#navMenu button').forEach(b=>{
     if(page==='closing') renderClosing();
     if(page==='groups') renderGroups();
     if(page==='users') renderUsers();
-    if(page==='settings') loadSettingsUI();
   };
 });
 
@@ -652,24 +613,6 @@ function aiDetectGroup(name){
     for(const kw of kws){ if(n.includes(kw.toLowerCase()) && kw.length>score){score=kw.length;best=g;} }
   }
   return best||'Uncategorized';
-}
-
-/* ---------- Auto Image ---------- */
-async function autoFetchImage(){
-  const name = document.getElementById('p_name').value.trim();
-  if(!name){ toast('Product name likhein','err'); return; }
-  if(!SETTINGS.googleApiKey || !SETTINGS.googleCx){ toast('Settings mein API key daalein','err'); return; }
-  toast('Image dhond rahe hain...','info');
-  try{
-    const q = encodeURIComponent(name+' medicine');
-    const url = `https://www.googleapis.com/customsearch/v1?q=${q}&cx=${SETTINGS.googleCx}&searchType=image&num=1&key=${SETTINGS.googleApiKey}`;
-    const res = await fetch(url); const data = await res.json();
-    if(data.items && data.items[0]){
-      const prev = document.getElementById('p_imgpreview');
-      prev.src = data.items[0].link; prev.style.display='inline-block'; prev.dataset.remoteUrl = data.items[0].link;
-      toast('✅ Image mili');
-    } else toast('Nahi mili','err');
-  }catch(e){ toast('Error: '+e.message,'err'); }
 }
 
 /* ---------- Products ---------- */
@@ -767,42 +710,15 @@ function printQR(){ const w=window.open('','_blank'); w.document.write(`<html><h
 function importProductsExcel(){
   document.getElementById('importFile').click();
 }
-function handleImportFile(e){
-  const f=e.target.files[0]; if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    try{
-      const wb=XLSX.read(ev.target.result,{type:'array'});
-      const ws=wb.Sheets[wb.SheetNames[0]];
-      const rows=XLSX.utils.sheet_to_json(ws);
-      let added=0;
-      rows.forEach(row=>{
-        const name=(row.Name||row.name||'').toString().trim();
-        const price=parseFloat(row.Price||row.price)||0;
-        if(!name||price<=0) return;
-        DB.products.push({
-          id:uid(), name, price,
-          barcode:(row.Barcode||row.barcode||'').toString(),
-          cost:parseFloat(row.Cost||row.cost)||0,
-          qty:parseInt(row.Stock||row.stock||0)||0,
-          expiry:(row.Expiry||row.expiry||'').toString(),
-          group:(row.Group||row.group||'').toString()||aiDetectGroup(name),
-          batch:(row.Batch||row.batch||'').toString(),
-          groupManual:false,image:null,createdAt:new Date().toISOString()
-        });
-        added++;
-      });
-      saveAll(); renderProducts(); renderDashboard(); renderProductTiles();
-      toast(`✅ ${added} products imported`);
-    }catch(err){ toast('Import error: '+err.message,'err'); }
-    e.target.value='';
-  };
-  r.readAsArrayBuffer(f);
-}
-function exportProductsExcel(){
-  const rows=DB.products.map(p=>({Name:p.name,Barcode:p.barcode||'',Group:p.group,Price:p.price,Cost:p.cost||'',Stock:p.qty,Expiry:p.expiry||'',Batch:p.batch||''}));
-  downloadXLSX(rows,'products');
-}
+function validLogo(v){return typeof v==='string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'';}
+function refreshLogo(){for(const id of ['loginLogo','sidebarLogo']){const el=document.getElementById(id);const logo=validLogo(DB.settings.logo);el.hidden=!logo;if(logo)el.src=logo;else el.removeAttribute('src');}document.getElementById('brandTools').hidden=SESSION?.role!=='owner';}
+function uploadLogo(e){const f=e.target.files[0];e.target.value='';if(!f||SESSION?.role!=='owner')return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>1000000){toast('Choose PNG, JPG or WebP under 1 MB','err');return;}const r=new FileReader();r.onload=()=>{DB.settings.logo=validLogo(r.result);saveAll();refreshLogo();toast('Logo saved');};r.readAsDataURL(f);}
+function removeLogo(){if(SESSION?.role!=='owner')return;DB.settings.logo='';saveAll();refreshLogo();}
+const PRODUCT_HEADERS=['Name','Barcode','Group','Price','Cost','Stock','Expiry','Batch'];
+function productWorkbook(rows,name){if(!window.XLSX){toast('Excel library unavailable. Connect to internet.','err');return;}const wb=XLSX.utils.book_new();const ws=XLSX.utils.json_to_sheet(rows,{header:PRODUCT_HEADERS});ws['!cols']=[{wch:30},{wch:22},{wch:22},{wch:14},{wch:14},{wch:12},{wch:16},{wch:16}];XLSX.utils.book_append_sheet(wb,ws,'Products');const help=XLSX.utils.aoa_to_sheet([['Product import instructions'],['Name and Price are required. Price must be greater than zero.'],['Barcode: format cells as Text before typing, to retain leading zeros.'],['Stock is actual quantity, not additional quantity.'],['Expiry: YYYY-MM-DD or Excel date.'],['Matching barcode or name + batch updates existing product.'],['Sample prices are illustrative; stock starts at zero.']]);help['!cols']=[{wch:95}];XLSX.utils.book_append_sheet(wb,help,'Instructions');XLSX.writeFile(wb,name+'.xlsx');}
+function downloadTemplate(sample){productWorkbook(sample?SAMPLE_ROWS:[] ,sample?'TM_Sample_Products':'TM_Blank_Product_Template');}
+function handleImportFile(e){const f=e.target.files[0];e.target.value='';if(!f)return;if(!window.XLSX){toast('Excel library unavailable','err');return;}const r=new FileReader();r.onload=ev=>{try{const wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});const ws=wb.Sheets.Products||wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{defval:''});const next=DB.products.map(p=>({...p}));let added=0,updated=0;const errors=[];rows.forEach((raw,i)=>{const row=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k.trim().toLowerCase(),v]));const name=String(row.name||'').trim(),barcode=String(row.barcode||'').trim(),batch=String(row.batch||'').trim(),price=Number(row.price),cost=Number(row.cost||0),qty=Number(row.stock||0);let expiry=row.expiry||'';if(expiry instanceof Date)expiry=expiry.toISOString().slice(0,10);else expiry=String(expiry).trim();if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0||!Number.isInteger(qty)||qty<0||(expiry&&!/^\d{4}-\d{2}-\d{2}$/.test(expiry))){errors.push(i+2);return;}const byName=next.find(p=>p.name.toLowerCase()===name.toLowerCase()&&(p.batch||'')===batch);const p=barcode?(next.find(p=>p.barcode===barcode)|| (byName&&!byName.barcode?byName:null)):byName;const data={name,barcode:barcode||p?.barcode||'',batch,price,cost,qty,expiry,group:String(row.group||'').trim()||aiDetectGroup(name),groupManual:!!row.group};if(p){Object.assign(p,data);updated++;}else{next.push({...data,id:uid(),image:null,createdAt:new Date().toISOString()});added++;}});if(!added&&!updated){alert('No valid products. Invalid rows: '+errors.join(', '));return;}if(!confirm(`Import preview: ${added} new, ${updated} updated, ${errors.length} invalid. Invalid rows: ${errors.join(', ')||'none'}. Existing stock will be replaced. Continue?`))return;DB.products=next;saveAll();renderProducts();refreshGroupDatalist();renderDashboard();renderProductTiles();renderPurchaseSelectors();toast(`${added} added, ${updated} updated, ${errors.length} skipped`);}catch(err){toast('Import error: '+err.message,'err');}};r.readAsArrayBuffer(f);}
+function exportProductsExcel(){productWorkbook(DB.products.map(p=>({Name:p.name,Barcode:p.barcode||'',Group:p.group,Price:p.price,Cost:p.cost||0,Stock:p.qty,Expiry:p.expiry||'',Batch:p.batch||''})),'TM_Products');}
 
 /* ---------- POS ---------- */
 function renderProductTiles(){
@@ -929,7 +845,7 @@ function finalizeSale(){
   const change=Math.max(0,received-grand);
 
   DB.settings.lastReceiptNo++;
-  const receiptNo='XYZ-'+DB.settings.lastReceiptNo;
+  const receiptNo='TM-'+DB.settings.lastReceiptNo;
   const sale={id:uid(),receiptNo,date:new Date().toISOString(),customer,phone,doctor,items:JSON.parse(JSON.stringify(currentCart)),extraCharges:JSON.parse(JSON.stringify(extraCharges)),subtotal:sub,extraTotal,discount:discAmount,discountPct:discPct,taxPct,taxAmount,total:grand,received,balance,change,status:balance>0?'credit':'paid'};
   sale.items.forEach(it=>{const p=DB.products.find(x=>x.id===it.productId);if(p)p.qty=Math.max(0,(p.qty||0)-it.qty);});
   DB.sales.push(sale);
@@ -957,7 +873,7 @@ function showReceipt(sale){
   let width = size==='58'?'240px':size==='A4'?'600px':'280px';
   const itemsRows=sale.items.map(it=>`<tr><td style="width:60%">${esc(it.name)}</td><td style="text-align:center">${it.qty}</td><td style="text-align:right">${fmt(it.price*it.qty)}</td></tr>`).join('');
   const extraRows=(sale.extraCharges||[]).map(e=>`<div><span>${esc(e.label)}</span><span>+${fmt(e.amount)}</span></div>`).join('');
-  const qrData=`XYZ|${sale.receiptNo}|${sale.total.toFixed(2)}`;
+  const qrData=`TM|${sale.receiptNo}|${sale.total.toFixed(2)}`;
   const logoHtml = DB.settings.logo?`<img src="${DB.settings.logo}" class="logo">`:'';
 
   document.getElementById('modalTitle').textContent='🧾 Receipt';
@@ -974,7 +890,7 @@ function showReceipt(sale){
       <hr>
       <div class="meta-line"><b>Receipt:</b> ${sale.receiptNo} <b>Date:</b> ${new Date(sale.date).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
       <div class="meta-line"><b>Customer:</b> ${esc(sale.customer)}${sale.phone?' • '+esc(sale.phone):''}</div>
-      ${sale.doctor?`<div class="meta-line"><b>Doctor:</b> ${esc(sale.doctor)}</div>`:''}
+      ${sale.doctor?`<div class="meta-line"><b>Order reference:</b> ${esc(sale.doctor)}</div>`:''}
       <hr>
       <table><thead><tr><th>Item</th><th style="text-align:center">Qty</th><th style="text-align:right">Amt</th></tr></thead><tbody>${itemsRows}</tbody></table>
       <hr>
@@ -1121,7 +1037,7 @@ function renderSales(){
   document.querySelector('#salesTable tbody').innerHTML=list.map(s=>`<tr><td>${s.receiptNo}</td><td>${new Date(s.date).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(s.customer)}</td><td>${fmt(s.total)}</td><td>${fmt(s.received)}</td><td>${s.balance>0?`<b style="color:#c00">${fmt(s.balance)}</b>`:'—'}</td><td>${s.status==='paid'?'<span class="badge bg-ok">Paid</span>':'<span class="badge bg-warn">Credit</span>'}</td><td><button class="btn small alt" onclick="showReceipt(DB.sales.find(x=>x.id==='${s.id}'))">👁️</button><button class="btn small" onclick="sendReceiptWA('${s.id}')">📱</button></td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center;color:#999;padding:8px">No sales</td></tr>';
 }
 function exportSalesExcel(){
-  const rows=DB.sales.map(s=>({Receipt:s.receiptNo,Date:new Date(s.date).toLocaleString(),Customer:s.customer,Phone:s.phone,Doctor:s.doctor||'',Total:s.total,Received:s.received,Balance:s.balance,Status:s.status}));
+  const rows=DB.sales.map(s=>({Receipt:s.receiptNo,Date:new Date(s.date).toLocaleString(),Customer:s.customer,Phone:s.phone,OrderReference:s.doctor||'',Total:s.total,Received:s.received,Balance:s.balance,Status:s.status}));
   downloadXLSX(rows,'sales');
 }
 
@@ -1349,32 +1265,12 @@ function renderUsers(){
   document.querySelector('#usersTable tbody').innerHTML=USERS.map(u=>`<tr><td>${esc(u.username)}</td><td><span class="badge bg-info">${u.role}</span></td><td><button class="btn small warn" onclick="deleteUser('${esc(u.username)}')">🗑️</button></td></tr>`).join('');
 }
 
-/* ---------- Settings ---------- 
-function loadSettingsUI(){
-  document.getElementById('set_storeName').value=DB.settings.storeName||'';
-  document.getElementById('set_address').value=DB.settings.address||'';
-  document.getElementById('set_phone').value=DB.settings.phone||'';
-  document.getElementById('set_receiptSize').value=DB.settings.receiptSize||'80';
-  document.getElementById('set_apiKey').value=SETTINGS.googleApiKey||'';
-  document.getElementById('set_cx').value=SETTINGS.googleCx||'';
-}
-function saveStoreSettings(){
-  DB.settings.storeName=document.getElementById('set_storeName').value.trim()||'TALHA MONSOOR CONFECTIONARY WHOLESALE POINT';
-  DB.settings.address=document.getElementById('set_address').value.trim();
-  DB.settings.phone=document.getElementById('set_phone').value.trim();
-  DB.settings.receiptSize=document.getElementById('set_receiptSize').value;
-  const logoFile=document.getElementById('set_logo').files[0];
-  if(logoFile){ const r=new FileReader(); r.onload=e=>{DB.settings.logo=e.target.result;saveAll();toast('Saved');}; r.readAsDataURL(logoFile); }
-  else { saveAll(); toast('Saved'); }
-}
-function saveSettings(){ SETTINGS.googleApiKey=document.getElementById('set_apiKey').value.trim(); SETTINGS.googleCx=document.getElementById('set_cx').value.trim(); saveAll(); toast('API saved'); }
-
 /* ---------- Backup ---------- */
 function downloadXLSX(rows,fn){
   if(!rows?.length){toast('No data','err');return;}
   const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,'Data');
-  XLSX.writeFile(wb,`XYZ_${fn}_${today()}.xlsx`);
+  XLSX.writeFile(wb,`TM_${fn}_${today()}.xlsx`);
   toast('Downloaded');
 }
 function downloadBackupExcel(){
@@ -1384,7 +1280,7 @@ function downloadBackupExcel(){
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.purchases.map(p=>({Date:p.date,Supplier:p.supplierName,Invoice:p.invoice,Total:p.total,Paid:p.paid,Balance:p.balance}))),'Purchases');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.returns.map(r=>({Date:r.date,Receipt:r.receiptNo,Customer:r.customer,Refund:r.refund}))),'Returns');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(DB.arrears_payments.map(a=>({Date:a.date,Customer:a.customer,Amount:a.amount,Note:a.note}))),'ArrearsPayments');
-  XLSX.writeFile(wb,`XYZ_Full_Backup_${today()}.xlsx`);
+  XLSX.writeFile(wb,`TM_Full_Backup_${today()}.xlsx`);
   toast('Full backup downloaded');
 }
 function downloadProductsExcel(){ exportProductsExcel(); }
@@ -1429,6 +1325,7 @@ document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='
 
 /* ---------- Init after login ---------- */
 function initAfterLogin(){
+  refreshLogo();
   renderDashboard(); refreshGroupDatalist(); renderGroups(); renderUsers();
   document.getElementById('sh_from').value=today(); document.getElementById('sh_to').value=today();
   document.getElementById('rep_from').value=today(); document.getElementById('rep_to').value=today();
@@ -1442,7 +1339,11 @@ function initAfterLogin(){
 
 /* ---------- Boot ---------- */
 function boot(){
+  const fresh=!localStorage.getItem(DB_KEY);
   loadAll();
+  lockBrand();
+  if(fresh){DB.products=SAMPLE_ROWS.map(r=>({id:uid(),name:r.Name,barcode:r.Barcode,group:r.Group,price:r.Price,cost:r.Cost,qty:r.Stock,expiry:r.Expiry,batch:r.Batch,groupManual:true,image:null,createdAt:new Date().toISOString()}));saveAll();}
+  refreshLogo();
   if(SESSION && USERS.find(u=>u.username===SESSION.username)){
     showApp();
   } else {
@@ -1450,24 +1351,7 @@ function boot(){
     document.getElementById('sidebar').style.display='none';
     document.getElementById('mainApp').style.display='none';
   }
-  // Seed demo
-  if(!DB.products.length && !localStorage.getItem('xyz_seeded_v4')){
-    const samples=[
-      {name:'Panadol 500mg',price:25,cost:18,qty:100,expiry:nextDate(400),group:'Pain Killer',barcode:'8901234567890',batch:'B001'},
-      {name:'Brufen 400mg',price:45,cost:35,qty:60,expiry:nextDate(200),group:'Pain Killer',barcode:'8901234567891',batch:'B002'},
-      {name:'Augmentin 625mg',price:380,cost:310,qty:25,expiry:nextDate(150),group:'Antibiotic',barcode:'8901234567892',batch:'B003'},
-      {name:'Risek 20mg',price:180,cost:140,qty:40,expiry:nextDate(60),group:'Gastric',barcode:'8901234567893',batch:'B004'},
-      {name:'Glucophage 500mg',price:95,cost:70,qty:30,expiry:nextDate(45),group:'Diabetes',barcode:'8901234567894',batch:'B005'},
-      {name:'Centrum',price:450,cost:380,qty:15,expiry:nextDate(300),group:'Vitamins',barcode:'8901234567895',batch:'B006'},
-      {name:'Betnovate Cream',price:120,cost:90,qty:20,expiry:nextDate(-20),group:'Dermatology',barcode:'8901234567896',batch:'B007'},
-      {name:'Concor 5mg',price:210,cost:165,qty:18,expiry:nextDate(90),group:'Heart / BP',barcode:'8901234567897',batch:'B008'},
-    ];
-    samples.forEach(s=>DB.products.push({id:uid(),...s,image:null,groupManual:false,createdAt:new Date().toISOString()}));
-    DB.groups=[...new Set(samples.map(s=>s.group))];
-    DB.suppliers=[{id:uid(),name:'ABC Pharma Distributors',phone:'0300-1111111',address:'Lahore'}];
-    localStorage.setItem('xyz_seeded_v4','1');
-    saveAll();
-  }
+
 }
 boot();
 </script>
